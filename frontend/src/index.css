@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+ --font-sans: "Inter Variable", sans-serif;
+ --font-display: "Plus Jakarta Sans Variable", sans-serif;
+ --shadow-soft: 0 4px 24px rgba(15,23,42,.05);
+ --shadow-card: 0 12px 40px rgba(99,102,241,.10);
+}
+:root { color-scheme: light; --app-bg:#f8f9fc; --app-surface:#fff; --app-muted:#f1f3f9; --app-border:#e5e7ef; --app-text:#172033; --app-secondary:#64748b; --app-primary:#6366f1; }
+:root.dark { color-scheme:dark; --app-bg:#0b1120; --app-surface:#151e30; --app-muted:#202b40; --app-border:#2c3950; --app-text:#f1f5f9; --app-secondary:#94a3b8; --app-primary:#a5b4fc; }
+html {scroll-behavior:smooth;background:var(--app-bg)}
+body {margin:0;min-width:320px;min-height:100vh;font-family:"Inter Variable",sans-serif;background:var(--app-bg);color:var(--app-text);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+#root {min-height:100vh}
+h1,h2,h3,h4 {font-family:"Plus Jakarta Sans Variable",sans-serif;letter-spacing:-.035em}
+button:not(:disabled){cursor:pointer} button:disabled{cursor:not-allowed}
+.app-surface{background:var(--app-surface);border:1px solid var(--app-border);color:var(--app-text)}
+.app-muted{background:var(--app-muted)} .app-secondary{color:var(--app-secondary)}
+.gradient-text{background:linear-gradient(120deg,#6366f1,#9333ea);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.dark .gradient-text{background-image:linear-gradient(120deg,#a5b4fc,#c084fc)}
+.glass-panel{background:color-mix(in srgb,var(--app-surface) 90%,transparent);backdrop-filter:blur(20px);border:1px solid var(--app-border)}
+:focus-visible{outline:2px solid var(--app-primary);outline-offset:3px}
+::selection{background:#ddd6fe;color:#4338ca}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:#a5b4c8;border-radius:20px}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+.skeleton-shimmer{background:linear-gradient(90deg,var(--app-muted) 25%,var(--app-border) 50%,var(--app-muted) 75%);background-size:200% 100%;animation:shimmer 1.8s linear infinite}
+.auth-input{background:var(--app-surface);color:var(--app-text);caret-color:var(--app-text)}
+.auth-input::placeholder{color:var(--app-secondary);opacity:.8}
+.auth-input:-webkit-autofill,.auth-input:-webkit-autofill:hover,.auth-input:-webkit-autofill:focus,.auth-input:-webkit-autofill:active{-webkit-box-shadow:0 0 0 1000px var(--app-surface) inset!important;-webkit-text-fill-color:var(--app-text)!important;caret-color:var(--app-text)}
+.auth-input:autofill{box-shadow:0 0 0 1000px var(--app-surface) inset;color:var(--app-text)}
+.auth-input::-ms-reveal,.auth-input::-ms-clear{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Theme bridge for legacy admin modules; preserve semantic status colors. */
+.admin-workspace .admin-content {overflow-wrap:anywhere;}
+.admin-workspace .admin-content table {overflow-wrap:normal;}
+.admin-workspace .admin-content input, .admin-workspace .admin-content select, .admin-workspace .admin-content textarea {max-width:100%;}
+.dark .admin-workspace :is(.bg-white,.bg-slate-50,.bg-slate-100,.bg-gray-50,.bg-gray-100):not(aside *) {background-color:var(--app-surface);}
+.dark .admin-workspace :is(.text-slate-900,.text-slate-800,.text-slate-700,.text-gray-900,.text-gray-800):not(aside *) {color:var(--app-text);}
+.dark .admin-workspace :is(.text-slate-600,.text-slate-500,.text-slate-400,.text-gray-500):not(aside *) {color:var(--app-secondary);}
+.dark .admin-workspace :is(.border-slate-200,.border-slate-100,.border-gray-200,.border):not(aside *) {border-color:var(--app-border);}
+.dark .admin-workspace :is(.divide-slate-100,.divide-slate-200)>:not(:last-child) {border-color:var(--app-border);}
+.dark .admin-workspace :is(input,select,textarea) {background:var(--app-surface);color:var(--app-text);border-color:var(--app-border);}
+.dark .admin-workspace :is(.hover\:bg-slate-50,.hover\:bg-slate-100):hover {background:var(--app-muted);}
+.dark .admin-workspace :is(.text-indigo-600,.text-indigo-700,.text-blue-600,.text-blue-700):not([class*="bg-"]):not(aside *) {color:#a5b4fc;}
+.admin-content :is(button,a,input,select,textarea) {transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s;}
+@media(prefers-reduced-motion:reduce){.admin-content :is(button,a,input,select,textarea){transition:none!important;}}

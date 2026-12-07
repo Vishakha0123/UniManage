@@ -1,0 +1,36 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+.vercel/
+
+# Backend
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Temporary archives and source exports
+*.zip
+*-files.txt
+
+# Logs
+*.log
+
+# Sensitive files
+*.pem
+*.key
+*.p12
+*.jks
+
+# Operating system files
+.DS_Store
+Thumbs.db
