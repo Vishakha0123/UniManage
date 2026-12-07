@@ -5,6 +5,31 @@ A modern, full-stack university management platform designed to simplify academi
 
 UniManage is an upgraded version of my original Java Swing-based University Management System, redesigned using React.js, Spring Boot, and Supabase.
 
+## 🚀 Live Deployment
+
+UniManage is a full-stack University Management System deployed using cloud infrastructure.
+
+| Resource | Link |
+|---|---|
+| Live Application | [Launch UniManage](https://uni-manage-three.vercel.app) |
+| Backend API | [Spring Boot API](https://unimanage-backend-al9n.onrender.com) |
+| Backend Health | [Health Status](https://unimanage-backend-al9n.onrender.com/actuator/health) |
+| Source Code | [GitHub Repository](https://github.com/Vishakha0123/UniManage) |
+
+### Deployment Infrastructure
+
+| Component | Technology | Hosting Platform |
+|---|---|---|
+| Frontend | React.js + Vite | Vercel |
+| Backend | Java 17 + Spring Boot | Render |
+| Database | PostgreSQL | Supabase |
+| Authentication | Supabase Auth + JWT | Supabase |
+| Containerization | Docker | Render |
+
+> **Note:** The backend is hosted on Render's free tier. The initial request after inactivity may take 50 seconds or longer due to a cold start. Subsequent requests are generally faster.
+
+The application supports role-based access for administrators, students and faculty members. Protected features require authorized accounts.
+
 ## ✨ Features
 
 ### Administrator Portal
@@ -438,6 +463,25 @@ GitHub: [Vishakha0123](https://github.com/Vishakha0123)
 - Icons provided by Lucide.
 - Typography provided by Inter and Plus Jakarta Sans.
 - Third-party libraries and assets remain subject to their respective licenses.
+
+## Known Limitations
+
+- The backend uses Render's free hosting tier, which may introduce cold-start delays after inactivity.
+- Administrator, student and faculty features require authorized accounts.
+- Fee management records payments but does not integrate an online payment gateway.
+- Some search and filtering operations are limited to the currently loaded page.
+- Automated test coverage is limited; functional testing has also been performed manually.
+- The database schema and seed restoration have been validated locally, but the complete local Supabase service stack has not been fully tested.
+
+## Future Enhancements
+
+- Online fee payment gateway integration.
+- Attendance management.
+- Automated email notifications.
+- Advanced reporting and analytics.
+- Server-side search and filtering.
+- Expanded automated test coverage.
+- Production performance monitoring.
 
 ## 📄 License
 
